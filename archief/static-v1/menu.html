@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu &amp; bestellen — BATATA Antwerpen</title>
+<meta name="description" content="Bekijk het menu van BATATA Antwerpen: shawarma wraps, falafel, frieten met schil en meer. Stel je bestelling samen voor afhalen of levering.">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="BATATA home"><img src="assets/img/logo-transparant.png" alt="BATATA"></a>
+    <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <a class="l" href="index.html">Home</a>
+      <a class="l on" href="menu.html">Menu</a>
+      <a class="l" href="index.html#over-ons">Over ons</a>
+      <a class="l" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="cart-link" href="#mand" data-open-basket aria-label="Winkelmandje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" data-cart-count hidden>0</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobiele navigatie">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#over-ons">Over ons</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="menu-hero"><img src="assets/img/wrap-tafel.jpg" alt="" fetchpriority="high"></div>
+
+  <div class="wrap">
+    <section class="resto-card" aria-label="Restaurantinfo">
+      <div class="resto-logo"><img src="assets/img/logo-vierkant.png" alt="BATATA logo"></div>
+      <div>
+        <h1 class="d">BATATA Antwerpen</h1>
+        <div class="resto-meta">
+          <span>📍 Kardinaal Mercierlei 94, Berchem</span>
+          <span id="meta-time"></span>
+          <span id="meta-fee"></span>
+        </div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Afhalen of levering">
+        <button type="button" data-mode="pickup" aria-pressed="true">Afhalen</button>
+        <button type="button" data-mode="delivery" aria-pressed="false">Levering</button>
+      </div>
+    </section>
+
+    <div class="menu-layout">
+      <div>
+        <div class="cat-bar">
+          <label class="search">
+            <span class="sr-only">Zoek in het menu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="search" placeholder="Zoek gerechten…" autocomplete="off">
+          </label>
+          <nav class="cat-scroll" id="cat-nav" aria-label="Categorieën"></nav>
+        </div>
+
+        <div id="menu-list"></div>
+        <div class="empty-search" id="no-results" hidden>Geen gerechten gevonden voor “<span></span>”.</div>
+      </div>
+
+      <aside class="basket-aside" id="mand" aria-label="Winkelmandje">
+        <div class="basket">
+          <div class="basket-head">
+            <h2>Winkelmand</h2>
+            <button class="clear-btn" id="clear-cart" hidden>Leegmaken</button>
+            <button class="basket-close" id="basket-close" aria-label="Sluiten">×</button>
+          </div>
+          <div class="basket-body" id="basket-lines"></div>
+          <div class="basket-foot" id="basket-foot"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<button class="cart-bar" id="cart-bar" hidden>
+  <span class="cnt" id="cart-bar-count">0</span>
+  <span>Bekijk winkelmand</span>
+  <span id="cart-bar-total">€ 0,00</span>
+</button>
+
+<!-- Product-modal -->
+<div class="modal" id="item-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <form class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title" id="item-form">
+    <button type="button" class="modal-close" data-close aria-label="Sluiten">×</button>
+    <div class="modal-img" id="m-img"></div>
+    <div class="modal-body">
+      <h2 id="m-title"></h2>
+      <p id="m-desc"></p>
+      <div id="m-price" class="price"></div>
+      <div id="m-options"></div>
+      <label class="field-label" for="m-note">Opmerking voor de keuken <span class="muted" style="font-weight:400">(optioneel)</span></label>
+      <textarea id="m-note" maxlength="140" placeholder="Bv. zonder augurk, extra pikant…"></textarea>
+    </div>
+    <div class="modal-foot">
+      <div class="qty">
+        <button type="button" id="m-minus" aria-label="Minder">−</button>
+        <span id="m-qty">1</span>
+        <button type="button" id="m-plus" aria-label="Meer">+</button>
+      </div>
+      <button type="submit" class="btn btn-gold" id="m-add"><span>Toevoegen</span><span id="m-total"></span></button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> BATATA Antwerpen · Kardinaal Mercierlei 94, 2600 Antwerpen</span>
+      <span>Prijzen onder voorbehoud · Allergenen? Vraag het ons.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrekenen — BATATA Antwerpen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="BATATA home"><img src="assets/img/logo-transparant.png" alt="BATATA"></a>
+    <a class="btn btn-ghost btn-sm" href="menu.html">← Terug naar menu</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="checkout-view">
+    <div class="page-head">
+      <div class="lab">Bestelling</div>
+      <h1 class="d h2" style="margin-top:14px">Afrekenen</h1>
+    </div>
+
+    <div class="checkout">
+      <form id="checkout-form" novalidate>
+        <div class="demo-banner" id="demo-banner" hidden>
+          <strong>Demo-modus:</strong> het online bestelsysteem is nog niet gekoppeld. Je bestelling wordt <u>niet</u> doorgestuurd naar BATATA.
+        </div>
+
+        <section class="panel">
+          <h2><span class="step">1</span>Afhalen of levering</h2>
+          <div class="choice-row">
+            <label class="choice" id="c-pickup"><input type="radio" name="mode" value="pickup"><span class="dot"></span><span><strong>Afhalen</strong><small>Kardinaal Mercierlei 94</small></span></label>
+            <label class="choice" id="c-delivery"><input type="radio" name="mode" value="delivery"><span class="dot"></span><span><strong>Levering</strong><small id="delivery-sub">Aan huis geleverd</small></span></label>
+          </div>
+        </section>
+
+        <section class="panel" id="address-panel">
+          <h2><span class="step">2</span>Bezorgadres</h2>
+          <div class="grid-3">
+            <div class="f"><label for="street">Straat</label><input class="input" id="street" name="street" autocomplete="address-line1"><div class="err">Vul je straat in.</div></div>
+            <div class="f"><label for="nr">Nr. / bus</label><input class="input" id="nr" name="nr" autocomplete="address-line2"><div class="err">Vul je huisnummer in.</div></div>
+            <div class="f"><label for="postcode">Postcode</label><input class="input" id="postcode" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code"><div class="err">Geldige Belgische postcode (4 cijfers).</div></div>
+          </div>
+          <div class="f"><label for="city">Gemeente</label><input class="input" id="city" name="city" autocomplete="address-level2"><div class="err">Vul je gemeente in.</div></div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="step" data-step>3</span>Je gegevens</h2>
+          <div class="grid-2">
+            <div class="f"><label for="name">Naam</label><input class="input" id="name" name="name" autocomplete="name"><div class="err">Vul je naam in.</div></div>
+            <div class="f"><label for="phone">Telefoon</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xx xx xx"><div class="err">Vul een geldig telefoonnummer in.</div></div>
+          </div>
+          <div class="f"><label for="email">E-mail <span class="muted" style="font-weight:400">(voor je bevestiging)</span></label><input class="input" id="email" name="email" type="email" autocomplete="email"><div class="err">Vul een geldig e-mailadres in.</div></div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="step" data-step>4</span>Wanneer?</h2>
+          <div class="f"><label for="time" id="time-label">Afhaaltijd</label><select id="time" name="time"></select></div>
+          <div class="f"><label for="remark">Opmerking <span class="muted" style="font-weight:400">(optioneel)</span></label><textarea id="remark" name="remark" maxlength="300" placeholder="Bv. bel aan bij de achterdeur, allergieën…"></textarea></div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="step" data-step>5</span>Betaling</h2>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="pay" value="cash" checked><span class="dot"></span><span><strong>Cash</strong><small id="pay-cash-sub">Bij afhalen</small></span></label>
+            <label class="choice"><input type="radio" name="pay" value="bancontact"><span class="dot"></span><span><strong>Bancontact</strong><small id="pay-card-sub">Kaart bij afhalen</small></span></label>
+            <label class="choice" title="Binnenkort beschikbaar" style="opacity:.45;cursor:not-allowed"><input type="radio" name="pay" value="online" disabled><span class="dot"></span><span><strong>Online betalen</strong><small>Binnenkort</small></span></label>
+          </div>
+        </section>
+      </form>
+
+      <aside class="summary-aside">
+        <div class="basket summary">
+          <div class="basket-head"><h2>Overzicht</h2><a class="clear-btn" href="menu.html">Wijzigen</a></div>
+          <div class="basket-body" id="sum-lines"></div>
+          <div class="basket-foot" id="sum-foot"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="confirm" id="confirm-view" hidden></div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>
